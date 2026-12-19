@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header><span class="logo">LP</span><h1>LeadPredictor</h1></header>
+  <main>
+    <section class="panel settings">
+      <h2 data-text="settings">Campaign settings</h2>
+      <label for="language" data-text="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="bg">Български</option></select>
+      <label for="currency" data-text="currency">Currency</label>
+      <select id="currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BGN">BGN лв.</option></select>
+      <label for="start" data-text="start">Campaign start</label>
+      <input id="start" type="date" value="2026-05-08">
+      <label for="end" data-text="end">Campaign end</label>
+      <input id="end" type="date" value="2026-11-04">
+      <label for="revenue" data-text="revenue">Total revenue</label>
+      <input id="revenue" type="number" min="0.01" value="10000" step="0.01">
+      <label for="order" data-text="order">Average order value</label>
+      <input id="order" type="number" min="0.01" value="1000" step="0.01">
+      <p class="currency-note" id="currencyNote"></p>
+    </section>
+    <section class="panel results">
+      <h2 data-text="forecast">Campaign forecast</h2>
+      <p id="error" role="status"></p>
+      <div class="summary">
+        <article class="metric prospects"><span data-text="prospects">Prospects</span><strong id="prospects">125</strong><small id="prospectsPercent">100%</small></article>
+        <article class="metric leads"><span data-text="leads">Leads</span><strong id="leads">25</strong><small id="leadsPercent">20%</small></article>
+        <article class="metric customers"><span data-text="customers">Customers</span><strong id="customers">10</strong><small id="customersPercent">8%</small></article>
+      </div>
+      <h3 data-text="monthly">Cumulative monthly targets</h3>
+      <div class="legend"><span class="p" data-text="prospects">Prospects</span><span class="l" data-text="leads">Leads</span><span class="c" data-text="customers">Customers</span></div>
+      <div id="chart" aria-live="polite"></div>
+      <div class="rates">
+        <label for="leadRate"><span data-text="leadRate">Lead response rate</span><output id="leadValue">40%</output></label>
+        <input id="leadRate" type="range" min="1" max="100" value="40">
+        <label for="prospectRate"><span data-text="prospectRate">Prospect response rate</span><output id="prospectValue">20%</output></label>
+        <input id="prospectRate" type="range" min="1" max="100" value="20">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
